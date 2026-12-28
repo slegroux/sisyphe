@@ -1,0 +1,11 @@
+<!-- The cookie-consent library has no option for its wording, and its default text claims ads and
+     personalisation this site does not do. Runs after the library's own DOMContentLoaded handler,
+     which is registered in the head. -->
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  var t = document.querySelector('.termsfeed-com---nb .cc-nb-text');
+  if (t) t.textContent = 'Google Analytics cookies count visits. No ads.';
+  var c = document.querySelector('.termsfeed-com---nb .cc-nb-changep');
+  if (c) c.textContent = 'Preferences';
+});
+</script>

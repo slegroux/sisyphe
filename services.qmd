@@ -1,5 +1,5 @@
 ---
-pagetitle: "Services"
+pagetitle: "Services: AI agents, audio ML and installations for creative work"
 aliases: [work.html]
 description: "Sisyphe builds, advises and teaches AI for art, music and creative tools: agents inside creative software, music and audio ML, interactive art and installations with embodied AI, research to product, and workshops."
 image: assets/brand/og.png

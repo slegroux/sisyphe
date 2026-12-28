@@ -1,5 +1,5 @@
 ---
-pagetitle: "About"
+pagetitle: "About Sisyphe and founder Sylvain Le Groux"
 description: "Sisyphe builds AI for art, music and creative tools. Founded by Sylvain Le Groux in Santa Monica."
 image: assets/brand/og.png
 body-classes: about-page

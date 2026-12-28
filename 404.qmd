@@ -1,0 +1,25 @@
+---
+pagetitle: "Page not found"
+description: "This page does not exist on the Sisyphe site."
+search: false
+format:
+  html:
+    page-layout: article
+    canonical-url: false
+    include-in-header:
+      text: |
+        <meta name="robots" content="noindex">
+---
+
+<div class="eyebrow">Error 404</div>
+
+# This page is not here.
+
+::: {.lede .muted}
+The address may be mistyped, or the page may have moved.
+:::
+
+- [Home](/index.qmd)
+- [Projects](/projects.qmd)
+- [Services](/services.qmd)
+- [About](/about.qmd)

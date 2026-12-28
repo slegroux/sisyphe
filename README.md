@@ -7,11 +7,12 @@ Company site for Sisyphe LLC ("AI that acts in the world"). Quarto, static, no e
 | File | Page |
 |---|---|
 | `index.qmd` | Work-first home: headline, a wall of work (Kiln loop, Sideman, Dandelion), the perceive–reason–act loop, closer |
-| `sideman.qmd` | Redirect to Sideman's own site (slegroux.github.io/sideman/), kept so old links work |
+| `sideman.html` | Plain HTML redirect to Sideman's own site (slegroux.github.io/sideman/), kept so old links work. Not a `.qmd`, so it stays out of the sitemap |
 | `course.qmd` | The ten-lesson course |
-| `projects.qmd` | What Sisyphe has built since 2023, as cards with a layer filter (old `lineage.html`, `instruments.html` redirect here) |
+| `projects.qmd` | What Sisyphe has built since 2023, as an index and catalogue entries tagged perceive, reason or act (old `lineage.html`, `instruments.html` redirect here) |
 | `services.qmd` | Services and proof (old `work.html` redirects here) |
-| `about.qmd` | What Sisyphe does, a short founder bio, and the pre-Sisyphe background timeline |
+| `about.qmd` | What Sisyphe does, a short founder bio, and a catalogue of the work before Sisyphe |
+| `404.qmd` | Page not found |
 
 ## Render
 
@@ -30,7 +31,7 @@ quarto render       # writes _site/
 
 ## SEO
 
-Quarto emits title/description, Open Graph and Twitter cards, `sitemap.xml` and `robots.txt`. On top of that: `_seo.html` adds JSON-LD (Organization, founder Person, Sideman SoftwareApplication) to every page's head, and `assets/brand/og.png` (1200×630, dark card with the loop) is the site-wide share image, forced on pages that contain a photo via `image:` front matter. Regenerate the card from the scratch HTML in the session notes if the tagline changes. Update the URLs in `_seo.html` when the domain changes.
+Quarto emits title/description, Open Graph and Twitter cards, `sitemap.xml` and `robots.txt`. `canonical-url: true` adds a canonical link to every page except the 404. On top of that: `_seo.html` adds JSON-LD (Organization, founder Person, and a SoftwareApplication each for Sideman, Dandelion and Kiln) to every page's head, and `assets/brand/og.png` (1200×630, headline beside a Kiln still) is the site-wide share image, forced on pages that contain a photo via `image:` front matter. Regenerate the card from the scratch HTML in the session notes if the tagline changes. Update the URLs in `_seo.html` when the domain changes. When a product's licence changes, update its status in `index.qmd` and `projects.qmd` and its `license` in `_seo.html`: Kiln is source available (PolyForm Noncommercial), not open source.
 
 ### Google Search Console (next step)
 
@@ -42,8 +43,8 @@ Quarto emits title/description, Open Graph and Twitter cards, `sitemap.xml` and 
 
 ## Analytics
 
-Google Analytics 4 (`G-5085ZZWCCV`, the same property as the personal site; reports split by hostname), set in `_quarto.yml` under `website.google-analytics`. Quarto's cookie consent runs with `type: implied`: a notice, GA on unless the visitor opts out under "Cookie preferences" in the footer. For an opt-in banner (GA off until the visitor accepts), switch to `type: express`.
+Google Analytics 4 (`G-5085ZZWCCV`, the same property as the personal site; reports split by hostname and by the content group `Sisyphe`), loaded from `_ga.html` rather than Quarto's `website.google-analytics` so that page views carry the content group. Quarto's cookie consent (`website.cookie-consent` in `_quarto.yml`) runs with `type: implied`: a notice, GA on unless the visitor opts out under "Cookie preferences" in the footer. The notice's wording is set in `_cookie-notice.html` and its look in `styles.css`. For an opt-in banner (GA off until the visitor accepts), switch to `type: express`.
 
 ## Theme
 
-`theme.scss` (light) and `theme-dark.scss` (dark, the default) share Sideman's design tokens (Bricolage Grotesque, IBM Plex, accent `#D9432B` / `#FF6B52`, warm grey grounds) plus three layer colours for perceive, reason and act taken from Sideman's clip palette.
+`theme.scss` (light, the default) and `theme-dark.scss` (dark) use Bricolage Grotesque and IBM Plex, warm off-white and near-black grounds, and International Klein Blue as the accent (`#1F3FD1`, lifted to `#3B5BFF` on dark). Three layer colours mark perceive, reason and act.
