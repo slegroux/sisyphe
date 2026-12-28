@@ -204,7 +204,7 @@ format:
       <p class="pj-what">Volunteer matching</p>
       <p class="pj-lyrs"><span class="lyr reason">reason</span></p>
       <p>Swipe to volunteer in Los Angeles County. Openings are ranked by the causes you care about, how far you’ll go and when you’re free, and each card says why it is there. When the nonprofit says yes too, a chat opens.</p>
-      <p class="pj-go"><a href="https://slegroux.github.io/causematch/">Causematch site →</a></p>
+      <p>Created with Katie J. Flynn, who had the original idea and brings the nonprofit network.</p>
     </div>
     <figure class="pj-fig">
       <div class="media"><img src="assets/work/causematch.jpg" width="1400" height="788" loading="lazy" alt="Causematch on three phones: a volunteer opening to like or pass, a chat after a match, and a nonprofit's inbox, all with invented people and organizations"></div>
