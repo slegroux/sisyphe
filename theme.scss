@@ -643,7 +643,7 @@ $gw-head: $headings-font-family;
   .pj-sec > .pj-e:last-child, .pj-pair:last-child { margin-bottom: 0; }
   .pj-fig { margin: 0; min-width: 0;
     .media { position: relative; overflow: hidden; background: var(--panel-2); }
-    img, video { display: block; width: 100%; height: auto; } }
+    img, video { display: block; width: 100%; height: auto; margin: 0; } }
   .pj-fig.framed .media { padding: clamp(14px, 2.2vw, 34px); }
   .pj-fig.framed img { box-shadow: 0 1px 0 rgba(0,0,0,0.06), 0 12px 28px -14px rgba(0,0,0,0.35); }
   .pj-vid .media { background: #120c0a; } // the flock video's own ground
