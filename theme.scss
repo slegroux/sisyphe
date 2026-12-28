@@ -347,7 +347,7 @@ $gw-head: $headings-font-family;
   // A tile with a pause button: the link and the button are siblings (a button can't sit inside a link).
   .work-link { display: flex; flex-direction: column; flex: 1; color: var(--ink) !important; text-decoration: none !important;
     &:focus-visible { outline: 2px solid var(--accent-ink); outline-offset: 6px; } }
-  .w-flock { position: relative; }
+  .w-flock, .w-sideman { position: relative; }
   .vid-toggle { position: absolute; top: 12px; right: 12px; z-index: 2; font: 600 0.72rem/1 $gw-mono; letter-spacing: 0.08em; text-transform: uppercase;
     padding: 0.45rem 0.7rem; border-radius: 999px; border: 1px solid rgba(255,255,255,0.45); background: rgba(0,0,0,0.45); color: #fff; cursor: pointer;
     &:hover { background: rgba(0,0,0,0.7); } &:focus-visible { outline: 2px solid #fff; outline-offset: 2px; } }
@@ -363,8 +363,10 @@ $gw-head: $headings-font-family;
   .w-flock { grid-column: 1 / -1; .media { aspect-ratio: 21 / 9; } animation-delay: 0.45s; }
   // Screens are matted like prints, so a UI capture hangs as a work and not as a thumbnail.
   .work.framed .media { background: var(--panel-2); padding: clamp(14px, 2.2vw, 34px); }
-  .work.framed img { height: auto; box-shadow: 0 1px 0 rgba(0,0,0,0.06), 0 12px 28px -14px rgba(0,0,0,0.35); }
-  .w-sideman { grid-column: 1 / span 6; img { aspect-ratio: 16 / 10; object-position: top left; } }
+  .work.framed img, .work.framed video { height: auto; box-shadow: 0 1px 0 rgba(0,0,0,0.06), 0 12px 28px -14px rgba(0,0,0,0.35); }
+  .w-sideman .prompt { position: absolute; left: 33%; bottom: 11%; max-width: 56%; padding: 0.4rem 0.65rem; border-radius: 6px; background: #17181B; color: #fff; font-size: 0.8rem; line-height: 1.3; }
+  .w-sideman .vid-toggle { top: calc(clamp(14px, 2.2vw, 34px) + 8px); right: calc(clamp(14px, 2.2vw, 34px) + 8px); } // inside the mat
+  .w-sideman { grid-column: 1 / span 6; video { aspect-ratio: 16 / 10; object-position: top left; } }
   .w-dandelion { grid-column: 7 / -1; img { aspect-ratio: 16 / 10; object-position: top left; } }
 
   // The loop, said once, in type.
@@ -417,6 +419,7 @@ $gw-head: $headings-font-family;
     .wall { row-gap: 2rem; }
     .w-flock, .w-sideman, .w-dandelion { grid-column: 1 / -1; margin-top: 0; }
     .cap .s { display: none; }
+    .w-sideman .prompt { left: 27%; bottom: 8%; max-width: 68%; padding: 0.25rem 0.5rem; font-size: 0.72rem; }
   }
   @media (prefers-reduced-motion: reduce) {
     .mast-h1 .ln, .mast-h1 .rock, .mast-lede, .mast-links, .work { animation: none; }

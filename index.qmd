@@ -33,13 +33,20 @@ format:
       </div>
       <div class="cap"><span class="n">01</span><span class="t"><b>Kiln</b> · ember sparks, flocking</span><span class="s">Source available</span></div>
     </a>
-    <button class="vid-toggle" type="button" aria-pressed="false">Pause<span class="visually-hidden"> the animation</span></button>
+    <button class="vid-toggle" type="button" hidden>Pause<span class="visually-hidden"> the Kiln animation</span></button>
   </div>
 
-  <a class="work w-sideman framed" href="https://slegroux.github.io/sideman/">
-    <div class="media"><img src="assets/work/sideman-live.jpg" alt="Ableton Live with tracks and automation written by Claude through Sideman" loading="lazy"></div>
-    <div class="cap"><span class="n">02</span><span class="t"><b>Sideman</b> · Claude inside Ableton Live</span><span class="s">Open source</span></div>
-  </a>
+  <div class="work w-sideman framed">
+    <a class="work-link" href="https://slegroux.github.io/sideman/">
+      <div class="media">
+        <video poster="assets/work/sideman-live.jpg" muted loop playsinline preload="metadata" aria-hidden="true"><source src="assets/work/sideman-demo.mp4" type="video/mp4"></video>
+        <span class="visually-hidden">Screen recording: asked for a 4-bar house loop, Claude adds chord, bass and drum tracks in Ableton Live and plays them; asked to open the filter over the loop, it writes the automation.</span>
+        <span class="prompt" aria-hidden="true" hidden></span>
+      </div>
+      <div class="cap"><span class="n">02</span><span class="t"><b>Sideman</b> · Claude inside Ableton Live</span><span class="s">Open source</span></div>
+    </a>
+    <button class="vid-toggle" type="button" hidden>Pause<span class="visually-hidden"> the Sideman recording</span></button>
+  </div>
 
   <a class="work w-dandelion framed" href="https://slegroux.github.io/dandelion/">
     <div class="media"><img src="assets/work/dandelion.jpg" alt="Dandelion: a dialog on why a square wave has only odd harmonics, with a learner's code cell and plot, and the AI's hint underneath" loading="lazy"></div>
@@ -87,34 +94,42 @@ format:
 
 <script>
 /* Wall videos. Playback starts here, never from markup: only when on screen, never under
-   reduced motion, and never after the visitor pressed Pause. Without JS the poster shows. */
+   reduced motion, and never after the visitor paused that video. Without JS the poster shows. */
 (function () {
-  var vids = Array.prototype.slice.call(document.querySelectorAll('.wall video'));
-  if (!vids.length) return;
+  var items = Array.prototype.map.call(document.querySelectorAll('.wall .work'), function (w) {
+    return { v: w.querySelector('video'), b: w.querySelector('.vid-toggle'), held: false, on: false };
+  }).filter(function (it) { return it.v && it.b; });
+  if (!items.length) return;
   var mq = window.matchMedia('(prefers-reduced-motion: reduce)');
-  var held = false, onScreen = new Set();
   var apply = function () {
-    vids.forEach(function (v) {
-      if (!mq.matches && !held && onScreen.has(v)) { var p = v.play(); if (p && p.catch) p.catch(function () {}); }
-      else { v.pause(); }
-    });
-    document.querySelectorAll('.vid-toggle').forEach(function (b) {
-      b.hidden = mq.matches;
-      b.setAttribute('aria-pressed', held ? 'true' : 'false');
-      b.firstChild.nodeValue = held ? 'Play' : 'Pause';
+    items.forEach(function (it) {
+      if (!mq.matches && !it.held && it.on) { var p = it.v.play(); if (p && p.catch) p.catch(function () {}); }
+      else { it.v.pause(); }
+      it.b.hidden = mq.matches;
+      it.b.firstChild.nodeValue = it.held ? 'Play' : 'Pause';
     });
   };
-  document.querySelectorAll('.vid-toggle').forEach(function (b) {
-    b.addEventListener('click', function () { held = !held; apply(); });
+  items.forEach(function (it) {
+    it.b.addEventListener('click', function () { it.held = !it.held; apply(); });
   });
   if (mq.addEventListener) mq.addEventListener('change', apply); else if (mq.addListener) mq.addListener(apply);
   if ('IntersectionObserver' in window) {
     var io = new IntersectionObserver(function (es) {
-      es.forEach(function (e) { if (e.isIntersecting) onScreen.add(e.target); else onScreen.delete(e.target); });
+      es.forEach(function (e) { items.forEach(function (it) { if (it.v === e.target) it.on = e.isIntersecting; }); });
       apply();
     }, { threshold: 0.15 });
-    vids.forEach(function (v) { io.observe(v); });
-  } else { vids.forEach(function (v) { onScreen.add(v); }); apply(); }
+    items.forEach(function (it) { io.observe(it.v); });
+  } else { items.forEach(function (it) { it.on = true; }); }
+  apply();
+
+  /* The prompt behind what the Sideman recording shows, as text so it stays legible in the tile.
+     The filter part starts at 12 s (see the cut list in README). */
+  var sv = document.querySelector('.w-sideman video'), pr = document.querySelector('.w-sideman .prompt');
+  if (sv && pr) sv.addEventListener('timeupdate', function () {
+    var s = sv.currentTime < 12 ? '4-bar house loop: chords, bass, drums' : 'Open the filter over the loop';
+    if (pr.textContent !== s) pr.textContent = s;
+    pr.hidden = false;
+  });
 })();
 </script>
 ```

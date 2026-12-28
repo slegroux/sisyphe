@@ -14,6 +14,10 @@ Company site for Sisyphe LLC ("AI that acts in the world"). Quarto, static, no e
 | `about.qmd` | What Sisyphe does, a short founder bio, and a catalogue of the work before Sisyphe |
 | `404.qmd` | Page not found |
 
+## Sideman recording
+
+`assets/work/sideman-demo.mp4` is cut from `site/demo.mp4` in the Sideman repo: 3.5–11 s and 23.5–28 s (the loop), then 35.1–43.8 s (the filter), each cropped to 1344×840 and scaled to 1200×750. The prompts shown over it are text in `index.qmd`, switched at 12 s.
+
 ## Render
 
 ```bash
