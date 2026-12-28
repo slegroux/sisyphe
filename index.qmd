@@ -1,6 +1,6 @@
 ---
-pagetitle: "AI that acts in the studio, on stage, in the world"
-description: "Sisyphe builds AI for art, music and creative tools: agents that work inside DAWs, plug-ins, collections and installations. Maker of Sideman for Ableton Live, Kiln for creative coding and Dandelion for learning to code."
+pagetitle: "AI for art, music and creative tools"
+description: "Sisyphe builds AI agents that work inside music software, creative tools and installations. Maker of Sideman for Ableton Live, Kiln and Dandelion."
 image: assets/brand/og.png
 body-classes: gallery-home
 format:
@@ -89,7 +89,7 @@ format:
     <p class="btn-row"><a class="btn-accent" href="mailto:sisyphe.lab@gmail.com?subject=Working%20with%20Sisyphe">Write to us</a> <a class="btn-quiet" href="services.html">See services</a></p>
     <p class="addr">Or copy the address: <code>sisyphe.lab@gmail.com</code> <button type="button" class="copy-email" data-email="sisyphe.lab@gmail.com">Copy</button></p>
   </div>
-  <p class="course"><span class="lbl">Course</span> Ten lessons that build one melodic house track from an empty Set, with Claude doing the work in Live. <a href="course.html">About the course →</a></p>
+  <p class="course"><span class="lbl">Course</span> Free: ten lessons that build one melodic house track from an empty Set, with Claude doing the work in Live. <a href="course.html">Take the course →</a></p>
 </section>
 
 <script>

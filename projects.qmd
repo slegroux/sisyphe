@@ -1,7 +1,7 @@
 ---
 pagetitle: "Projects: Sideman, Kiln, Dandelion and other creative AI tools"
 aliases: [lineage.html, instruments.html]
-description: "What Sisyphe has built: products (Sideman for Ableton Live, Kiln for creative coding, Dandelion for learning to code), open-source tools (Roadie, Nimrod) and our own work (Dream Fauna, Moving Paintings, Westside LA Events, Causematch, Bestiary)."
+description: "Projects by Sisyphe: Sideman for Ableton Live, Kiln for creative coding, Dandelion for learning to code, plus open-source tools and our own work."
 image: assets/brand/og.png
 body-classes: projects-page
 format:
