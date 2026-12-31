@@ -1,6 +1,7 @@
 project:
   type: website
   output-dir: _site
+  post-render: python3 sitemap_urls.py  # one address per page in the sitemap
   render:
     - "*.qmd"
   resources:
